@@ -1,0 +1,430 @@
+/* Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #F5EFE0;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    touch-action: none; /* Prevent browser default touch actions like scrolling */
+}
+
+#app-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* Start Screen */
+#start-screen {
+    background-color: #F5EFE0;
+}
+
+.center-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+h1 {
+    color: #5F3728;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #5F3728;
+    margin-bottom: 30px;
+}
+
+#start-btn {
+    margin-top: 20px;
+    padding: 15px 30px;
+    font-size: 20px;
+    background-color: #D3B576;
+    border: none;
+    border-radius: 12px;
+    color: #5F3728;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    font-weight: bold;
+}
+
+/* Drag Screen */
+#drag-screen {
+    background-color: #F5EFE0;
+    position: relative;
+    display: none; /* Hidden by default */
+}
+
+#drag-screen.active {
+    display: block;
+}
+
+/* Scaler Container */
+#drag-scaler {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    /* We will scale this via JS to fit the screen */
+    transform-origin: 0 0; /* Changed from top center to top left for correct JS positioning */
+}
+
+.app-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+    background-color: #F5EFE0;
+    z-index: 10;
+}
+
+.headline {
+    font-size: 22px;
+    color: #5F3728;
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    background-color: #6750A4;
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+/* Flower / Start Drag */
+.flower-shape {
+    position: absolute;
+    top: 80px; /* Adjust based on layout */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 42px;
+    height: 42px;
+    z-index: 5;
+}
+
+/* Sliders */
+.slider-group {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 370px; /* Fixed width matching design */
+    height: 80px; /* Increased height to contain label */
+    background: #FFFFFF;
+    border-radius: 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.label {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 14px;
+    color: #000000;
+}
+
+.slider-track {
+    position: relative;
+    width: 250px; /* Fixed width for the track itself to ensure centering */
+    height: 6px;
+    background: rgba(120, 120, 120, 0.2);
+    border-radius: 3px;
+    margin-top: 10px; /* Offset slightly to balance visual weight with label */
+}
+
+.slider-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background: #C99F56;
+    border-radius: 3px;
+    width: 50%; /* Default */
+}
+
+.slider-knob {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    background: #FFFFFF;
+    border: 2px solid #C99F56;
+    border-radius: 50%;
+    left: 50%; /* Default */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* Icons placeholders */
+.icon-left, .icon-right {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    opacity: 0.8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #5F3728; /* Default icon color */
+    margin-top: 5px; /* Match the track offset */
+}
+
+.icon-left { left: 16px; }
+.icon-right { right: 16px; }
+
+/* End Drag Zone */
+.end-zone {
+    position: absolute;
+    bottom: 20px; /* Will be adjusted by JS scaler logic if needed, but absolute bottom is safer */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 372px;
+    height: 129px;
+    background: #FAF7F0;
+    border-radius: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed #D3B576;
+    z-index: 5;
+}
+
+.end-text {
+    font-size: 18px;
+    color: #5F3728;
+}
+
+/* Drag Line */
+#drag-line-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 20;
+}
+
+#drag-path {
+    stroke: #D3B576;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.6;
+    filter: drop-shadow(0px 2px 2px rgba(0,0,0,0.2));
+}
+
+/* Loading Screen */
+#loading-screen {
+    background-color: #F5EFE0;
+}
+
+.loading-item-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px 0;
+    opacity: 0.3;
+    transition: opacity 0.5s ease;
+}
+
+.loading-item-container.done {
+    opacity: 1;
+}
+
+.loading-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 10px;
+    color: #5F3728;
+}
+
+.loading-item-container.done .loading-icon {
+    color: #D3B576; /* Gold */
+}
+
+.loading-item-container p {
+    font-size: 18px;
+    color: #5F3728;
+    font-weight: 500;
+}
+
+/* Map Screen */
+#map-screen {
+    background-color: #e5e5e5;
+    position: relative;
+    overflow: hidden;
+}
+
+#map-back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+#map-back-btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+#map-back-btn svg path {
+    fill: #1D1B20;
+}
+
+#map-viewport {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    touch-action: none;
+}
+
+#map-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+}
+
+#map-image {
+    display: block;
+    width: auto;
+    height: auto;
+    min-width: 100vw;
+    min-height: 100vh;
+}
+
+.map-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.8);
+    padding: 8px 16px;
+    border-radius: 20px;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.map-controls p {
+    font-size: 12px;
+    color: #333;
+}
+
+/* Confirmation Dialog */
+.confirmation-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(95, 55, 40, 0.4); /* Brown tint overlay */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.confirmation-box {
+    background: #FAF7F0;
+    padding: 24px;
+    border-radius: 24px;
+    text-align: center;
+    width: 85%;
+    max-width: 320px;
+    box-shadow: 0 10px 25px rgba(95, 55, 40, 0.2);
+    border: 2px solid #D3B576;
+}
+
+.confirmation-box h3 {
+    margin-bottom: 12px;
+    color: #5F3728;
+    font-size: 22px;
+}
+
+.confirmation-box p {
+    margin-bottom: 24px;
+    color: #5F3728;
+    font-size: 16px;
+}
+
+.confirmation-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.confirm-btn, .redo-btn {
+    flex: 1;
+    padding: 12px 0;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.confirm-btn {
+    background-color: #D3B576;
+    color: #5F3728;
+}
+
+.redo-btn {
+    background-color: transparent;
+    color: #5F3728;
+    border: 1px solid #5F3728;
+}

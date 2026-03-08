@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GoodTimers - Swipe</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Swipe Specific Styles */
+        #swipe-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #F5EFE0;
+            overflow: hidden;
+        }
+
+        #swipe-screen.active {
+            display: flex;
+        }
+
+        .swipe-container {
+            position: relative;
+            width: 340px;
+            height: 500px;
+            margin-top: 20px;
+        }
+
+        .swipe-card {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #FFFFFF;
+            border-radius: 32px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transform-origin: 50% 100%;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            user-select: none;
+            touch-action: none;
+        }
+
+        .swipe-card.swiping {
+            transition: none;
+        }
+
+        .card-label {
+            font-size: 28px;
+            color: #5F3728;
+            margin-bottom: 40px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .card-icons {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            padding: 0 20px;
+            margin-top: auto;
+            margin-bottom: 40px;
+        }
+
+        .card-icon-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            opacity: 0.5;
+            transition: opacity 0.2s;
+        }
+
+        .card-icon-wrapper.highlight {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .card-icon-wrapper svg {
+            width: 48px;
+            height: 48px;
+            color: #5F3728;
+        }
+
+        .card-icon-label {
+            font-size: 14px;
+            color: #5F3728;
+            font-weight: 500;
+        }
+
+        .swipe-instruction {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+            font-weight: bold;
+            opacity: 0;
+            pointer-events: none;
+            border: 4px solid;
+            padding: 10px 20px;
+            border-radius: 12px;
+            transform: translate(-50%, -50%) rotate(-15deg);
+        }
+
+        .swipe-instruction.nope {
+            color: #D32F2F;
+            border-color: #D32F2F;
+            transform: translate(-50%, -50%) rotate(15deg);
+        }
+
+        .swipe-instruction.like {
+            color: #2E7D32;
+            border-color: #2E7D32;
+            transform: translate(-50%, -50%) rotate(-15deg);
+        }
+
+        /* Undo Button */
+        #undo-btn {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 1px solid #E0E0E0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            color: #5F3728;
+            z-index: 20;
+        }
+
+        #undo-btn.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Controls (optional, for accessibility) */
+        .swipe-controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+        }
+
+        .control-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: default; /* Changed from pointer to default */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            background: white;
+            pointer-events: none; /* Make unclickable */
+            opacity: 0.7; /* Optional: visual indication */
+        }
+
+        .control-btn.no {
+            color: #D32F2F;
+        }
+
+        .control-btn.yes {
+            color: #2E7D32;
+        }
+
+        /* Central Icon */
+        .central-icon {
+            width: 120px;
+            height: 120px;
+            color: #D3B576;
+            margin-bottom: 20px;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="app-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="center-content">
+                <svg width="230" height="230" viewBox="0 0 230 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M211.842 115C211.842 168.484 168.484 211.842 115 211.842C61.5156 211.842 18.1579 168.484 18.1579 115C18.1579 61.5155 61.5156 18.1578 115 18.1578C168.484 18.1578 211.842 61.5155 211.842 115Z" fill="#A86937"/>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M178.314 48.8812C171.721 42.2565 156.697 45.5322 138.569 56.0327C133.141 35.7277 124.823 22.7368 115.498 22.7368C106.173 22.7368 97.8554 35.7269 92.4271 56.0308C74.3003 45.5313 59.2775 42.2561 52.6843 48.8806C46.0904 55.5057 49.3515 70.6021 59.804 88.8173C39.5906 94.2713 26.6579 102.63 26.6579 112C26.6579 121.369 39.586 129.726 59.7933 135.18C49.3401 153.396 46.0786 168.493 52.6726 175.118C59.267 181.744 74.2941 178.466 92.4253 167.962C97.8535 188.27 106.172 201.263 115.498 201.263C124.824 201.263 133.143 188.269 138.571 167.961C156.703 178.465 171.731 181.744 178.326 175.118C184.92 168.492 181.659 153.396 171.206 135.18C191.414 129.726 204.342 121.369 204.342 112C204.342 102.63 191.409 94.2711 171.195 88.8171C181.647 70.6023 184.908 55.5062 178.314 48.8812Z" fill="#D3B576"/>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M154.689 72.6996C150.471 68.5748 140.858 70.6144 129.26 77.1524C125.787 64.5097 120.465 56.421 114.499 56.421C108.533 56.421 103.211 64.5092 99.7377 77.1512C88.14 70.6138 78.5283 68.5745 74.3099 72.6992C70.091 76.8243 72.1775 86.2239 78.8651 97.5655C65.9324 100.961 57.6579 106.166 57.6579 112C57.6579 117.833 65.9295 123.037 78.8583 126.433C72.1702 137.775 70.0834 147.175 74.3024 151.3C78.5216 155.425 88.136 153.385 99.7365 146.844C103.21 159.489 108.532 167.579 114.499 167.579C120.466 167.579 125.788 159.488 129.261 146.843C140.862 153.384 150.477 155.425 154.697 151.3C158.916 147.175 156.829 137.775 150.141 126.433C163.07 123.037 171.342 117.833 171.342 112C171.342 106.166 163.067 100.961 150.134 97.5653C156.822 86.2241 158.908 76.8246 154.689 72.6996Z" fill="#C99F56"/>
+                </svg>
+                <h1>GoodTimers</h1>
+                <button id="start-btn">Let's Get Started</button>
+            </div>
+        </div>
+
+        <!-- Swipe Screen -->
+        <div id="swipe-screen" class="screen">
+            <div class="app-bar">
+                <div class="leading-icon"></div>
+                <div class="headline">Decision Factors</div>
+                <div class="trailing-icon">
+                    <div class="avatar">J</div>
+                </div>
+            </div>
+
+            <div class="swipe-container" id="swipe-container">
+                <!-- Cards will be injected here by JS -->
+            </div>
+
+            <div class="swipe-controls">
+                <button class="control-btn no" id="btn-no">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </button>
+                <button class="control-btn yes" id="btn-yes">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                </button>
+            </div>
+
+            <button id="undo-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/></svg>
+            </button>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen">
+            <div class="center-content">
+                <h2>Determining...</h2>
+
+                <div class="loading-item-container" id="loading-cafe">
+                    <svg class="loading-icon" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M2,21H20V19H2M20,8H18V5H20M20,3H4V13A4,4 0 0,0 8,17H14A4,4 0 0,0 18,13V10H20A2,2 0 0,0 22,8V5C22,3.89 21.1,3 20,3Z" />
+                    </svg>
+                    <p>Selecting Cafe...</p>
+                </div>
+
+                <div class="loading-item-container" id="loading-friend">
+                    <svg class="loading-icon" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" />
+                    </svg>
+                    <p>Finding Friend...</p>
+                </div>
+
+                <div class="loading-item-container" id="loading-trail">
+                    <svg class="loading-icon" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M14,6L10.25,11L13.1,14.8L11.5,16C9.81,13.75 7,10 7,10L1,18H23L14,6Z" />
+                    </svg>
+                    <p>Finding Trail...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Screen -->
+        <div id="map-screen" class="screen">
+            <button id="map-back-btn" class="icon-button back-button">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7.825 13L13.425 18.6L12 20L4 12L12 4L13.425 5.4L7.825 11H20V13H7.825Z" fill="#1D1B20"/>
+                </svg>
+            </button>
+            <div id="map-viewport">
+                <div id="map-content">
+                    <img src="data/map.png" alt="Map" id="map-image">
+                </div>
+            </div>
+            <div class="map-controls">
+                <p>Pinch to zoom, drag to pan</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="swipe-script.js"></script>
+</body>
+</html>

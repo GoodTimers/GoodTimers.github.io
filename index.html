@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GoodTimers</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="center-content">
+                <svg width="230" height="230" viewBox="0 0 230 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M211.842 115C211.842 168.484 168.484 211.842 115 211.842C61.5156 211.842 18.1579 168.484 18.1579 115C18.1579 61.5155 61.5156 18.1578 115 18.1578C168.484 18.1578 211.842 61.5155 211.842 115Z" fill="#A86937"/>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M178.314 48.8812C171.721 42.2565 156.697 45.5322 138.569 56.0327C133.141 35.7277 124.823 22.7368 115.498 22.7368C106.173 22.7368 97.8554 35.7269 92.4271 56.0308C74.3003 45.5313 59.2775 42.2561 52.6843 48.8806C46.0904 55.5057 49.3515 70.6021 59.804 88.8173C39.5906 94.2713 26.6579 102.63 26.6579 112C26.6579 121.369 39.586 129.726 59.7933 135.18C49.3401 153.396 46.0786 168.493 52.6726 175.118C59.267 181.744 74.2941 178.466 92.4253 167.962C97.8535 188.27 106.172 201.263 115.498 201.263C124.824 201.263 133.143 188.269 138.571 167.961C156.703 178.465 171.731 181.744 178.326 175.118C184.92 168.492 181.659 153.396 171.206 135.18C191.414 129.726 204.342 121.369 204.342 112C204.342 102.63 191.409 94.2711 171.195 88.8171C181.647 70.6023 184.908 55.5062 178.314 48.8812Z" fill="#D3B576"/>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M154.689 72.6996C150.471 68.5748 140.858 70.6144 129.26 77.1524C125.787 64.5097 120.465 56.421 114.499 56.421C108.533 56.421 103.211 64.5092 99.7377 77.1512C88.14 70.6138 78.5283 68.5745 74.3099 72.6992C70.091 76.8243 72.1775 86.2239 78.8651 97.5655C65.9324 100.961 57.6579 106.166 57.6579 112C57.6579 117.833 65.9295 123.037 78.8583 126.433C72.1702 137.775 70.0834 147.175 74.3024 151.3C78.5216 155.425 88.136 153.385 99.7365 146.844C103.21 159.489 108.532 167.579 114.499 167.579C120.466 167.579 125.788 159.488 129.261 146.843C140.862 153.384 150.477 155.425 154.697 151.3C158.916 147.175 156.829 137.775 150.141 126.433C163.07 123.037 171.342 117.833 171.342 112C171.342 106.166 163.067 100.961 150.134 97.5653C156.822 86.2241 158.908 76.8246 154.689 72.6996Z" fill="#C99F56"/>
+                </svg>
+                <h1>GoodTimers</h1>
+                <button id="start-btn">Let's Get Started</button>
+            </div>
+        </div>
+
+        <!-- Drag Screen -->
+        <div id="drag-screen" class="screen">
+            <!-- Scaler Container to fit design to screen -->
+            <div id="drag-scaler">
+                <!-- App Bar -->
+                <div class="app-bar">
+                    <div class="leading-icon"></div>
+                    <div class="headline">Decision Factors</div>
+                    <div class="trailing-icon">
+                        <div class="avatar">J</div>
+                    </div>
+                </div>
+
+                <!-- Flower / Start Drag -->
+                <svg id="flower-drag-start" class="flower-shape" width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M33.5033 8.49534C32.1909 7.18289 29.2004 7.83187 25.592 9.91215C24.5115 5.88946 22.8557 3.3158 20.9996 3.3158C19.1435 3.3158 17.4878 5.8893 16.4073 9.91177C12.7991 7.83169 9.8088 7.18282 8.49641 8.49522C7.18388 9.80774 7.83301 12.7985 9.9136 16.4072C5.89007 17.4877 3.31579 19.1437 3.31579 21C3.31579 22.856 5.88917 24.5117 9.91148 25.5923C7.83073 29.2011 7.18152 32.192 8.49409 33.5046C9.80672 34.8172 12.7979 34.1679 16.4069 32.0869C17.4874 36.1101 19.1433 38.6842 20.9996 38.6842C22.8559 38.6842 24.5119 36.11 25.5924 32.0865C29.2016 34.1677 32.193 34.8172 33.5057 33.5045C34.8182 32.1919 34.169 29.201 32.0884 25.5923C36.1108 24.5118 38.6842 22.8561 38.6842 21C38.6842 19.1436 36.1099 17.4877 32.0862 16.4072C34.1668 12.7986 34.8159 9.80785 33.5033 8.49534Z" fill="#D3B576"/>
+                </svg>
+
+                <!-- Sliders -->
+                <!-- Energy -->
+                <div class="slider-group" id="energy-group" style="top: 189px;">
+                    <div class="label">Energy Level</div>
+                    <div class="icon-left">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M16.667 4H15V2H9V4H7.333C6.6 4 6 4.6 6 5.333V20.667C6 21.4 6.6 22 7.333 22H16.667C17.4 22 18 21.4 18 20.667V5.333C18 4.6 17.4 4 16.667 4ZM16 20H8V6H16V20Z"/></svg>
+                    </div>
+                    <div class="icon-right">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+                    </div>
+                    <div class="slider-track">
+                        <div class="slider-fill"></div>
+                        <div class="slider-knob"></div>
+                    </div>
+                </div>
+
+                <!-- Social -->
+                <div class="slider-group" id="social-group" style="top: 291px;">
+                    <div class="label">Social Battery</div>
+                    <div class="icon-left">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    </div>
+                    <div class="icon-right">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                    </div>
+                    <div class="slider-track">
+                        <div class="slider-fill"></div>
+                        <div class="slider-knob"></div>
+                    </div>
+                </div>
+
+                <!-- Hunger -->
+                <div class="slider-group" id="hunger-group" style="top: 395px;">
+                    <div class="label">Hunger Level</div>
+                    <div class="icon-left">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_196_2835)">
+                            <path d="M11.3499 8.52L10.9999 5H15.9999V1H17.9999V5H22.9999L21.6199 18.79L11.3499 8.52ZM0.999941 21V22C0.999941 22.55 1.44994 23 1.99994 23H14.9999C15.5499 23 15.9999 22.55 15.9999 22V21H0.999941ZM21.8999 21.9L2.09994 2.1L0.689941 3.51L6.38994 9.21C3.27994 9.87 0.999941 11.99 0.999941 15H12.1699L14.1699 17H0.999941V19H15.9999V18.83L20.4899 23.32L21.8999 21.9Z" fill="currentColor"/>
+                            </g>
+                            <defs>
+                            <clipPath id="clip0_196_2835">
+                            <rect width="24" height="24" fill="white"/>
+                            </clipPath>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="icon-right">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_196_2570)">
+                            <path d="M18.06 22.99H19.72C20.56 22.99 21.25 22.35 21.35 21.53L23 5.05H18V1H16.03V5.05H11.06L11.36 7.39C13.07 7.86 14.67 8.71 15.63 9.65C17.07 11.07 18.06 12.54 18.06 14.94V22.99ZM1 21.99V21H16.03V21.99C16.03 22.54 15.58 22.99 15.02 22.99H2.01C1.45 22.99 1 22.54 1 21.99ZM16.03 14.99C16.03 6.99 1 6.99 1 14.99H16.03ZM1.02 17H16.02V19H1.02V17Z" fill="currentColor"/>
+                            </g>
+                            <defs>
+                            <clipPath id="clip0_196_2570">
+                            <rect width="24" height="24" fill="white"/>
+                            </clipPath>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="slider-track">
+                        <div class="slider-fill"></div>
+                        <div class="slider-knob"></div>
+                    </div>
+                </div>
+
+                <!-- Time -->
+                <div class="slider-group" id="time-group" style="top: 504px;">
+                    <div class="label">Time Available</div>
+                    <div class="icon-left">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_196_2162)">
+                            <path d="M19.04 4.55L17.62 5.97C16.07 4.74 14.12 4 12 4C10.17 4 8.47 4.55 7.05 5.48L8.51 6.94C9.53 6.35 10.73 6 12 6C15.87 6 19 9.13 19 13C19 14.27 18.65 15.47 18.06 16.49L19.51 17.94C20.45 16.53 21 14.83 21 13C21 10.88 20.26 8.93 19.03 7.39L20.45 5.97L19.04 4.55ZM15 1H9V3H15V1ZM11 9.44L13 11.44V8H11V9.44ZM3.02 4L1.75 5.27L4.5 8.03C3.55 9.45 3 11.16 3 13C3 17.97 7.02 22 12 22C13.84 22 15.55 21.45 16.98 20.5L19.48 23L20.75 21.73L13.04 14.02L3.02 4ZM12 20C8.13 20 5 16.87 5 13C5 11.72 5.35 10.52 5.95 9.48L15.51 19.04C14.48 19.65 13.28 20 12 20Z" fill="currentColor"/>
+                            </g>
+                            <defs>
+                            <clipPath id="clip0_196_2162">
+                            <rect width="24" height="24" fill="white"/>
+                            </clipPath>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="icon-right">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_196_2159)">
+                            <path d="M15 1H9V3H15V1ZM11 14H13V8H11V14ZM19.03 7.39L20.45 5.97C20.02 5.46 19.55 4.98 19.04 4.56L17.62 5.98C16.07 4.74 14.12 4 12 4C7.03 4 3 8.03 3 13C3 17.97 7.02 22 12 22C16.98 22 21 17.97 21 13C21 10.88 20.26 8.93 19.03 7.39ZM12 20C8.13 20 5 16.87 5 13C5 9.13 8.13 6 12 6C15.87 6 19 9.13 19 13C19 16.87 15.87 20 12 20Z" fill="currentColor"/>
+                            </g>
+                            <defs>
+                            <clipPath id="clip0_196_2159">
+                            <rect width="24" height="24" fill="white"/>
+                            </clipPath>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="slider-track">
+                        <div class="slider-fill"></div>
+                        <div class="slider-knob"></div>
+                    </div>
+                </div>
+
+                <!-- Willingness -->
+                <div class="slider-group" id="willingness-group" style="top: 611px;">
+                    <div class="label">Willingness Level</div>
+                    <div class="icon-left">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+                    </div>
+                    <div class="icon-right">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.58 7.59C7.22 7.95 7 8.09 7 8.64V19c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
+                    </div>
+                    <div class="slider-track">
+                        <div class="slider-fill"></div>
+                        <div class="slider-knob"></div>
+                    </div>
+                </div>
+
+                <!-- End Drag Zone -->
+                <div id="end-drag-zone" class="end-zone">
+                    <span class="end-text">End Dragging Here</span>
+                </div>
+            </div>
+
+            <!-- Drag Line (Visual feedback) - Outside scaler to match screen coordinates or inside?
+                 If inside, coordinates need to be relative to scaler.
+                 Let's keep it overlaying the whole screen and map coordinates manually. -->
+            <svg id="drag-line-svg">
+                <path id="drag-path" d="" fill="none" />
+            </svg>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen">
+            <div class="center-content">
+                <h2>Determining...</h2>
+
+                <div class="loading-item-container" id="loading-cafe">
+                    <svg class="loading-icon" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M2,21H20V19H2M20,8H18V5H20M20,3H4V13A4,4 0 0,0 8,17H14A4,4 0 0,0 18,13V10H20A2,2 0 0,0 22,8V5C22,3.89 21.1,3 20,3Z" />
+                    </svg>
+                    <p>Selecting Cafe...</p>
+                </div>
+
+                <div class="loading-item-container" id="loading-friend">
+                    <svg class="loading-icon" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" />
+                    </svg>
+                    <p>Finding Friend...</p>
+                </div>
+
+                <div class="loading-item-container" id="loading-trail">
+                    <svg class="loading-icon" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M14,6L10.25,11L13.1,14.8L11.5,16C9.81,13.75 7,10 7,10L1,18H23L14,6Z" />
+                    </svg>
+                    <p>Finding Trail...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Screen -->
+        <div id="map-screen" class="screen">
+            <button id="map-back-btn" class="icon-button back-button">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7.825 13L13.425 18.6L12 20L4 12L12 4L13.425 5.4L7.825 11H20V13H7.825Z" fill="#1D1B20"/>
+                </svg>
+            </button>
+            <div id="map-viewport">
+                <div id="map-content">
+                    <img src="data/map.png" alt="Map" id="map-image">
+                </div>
+            </div>
+            <div class="map-controls">
+                <p>Pinch to zoom, drag to pan</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
